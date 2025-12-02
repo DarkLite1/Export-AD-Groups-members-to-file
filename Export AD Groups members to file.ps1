@@ -34,8 +34,6 @@ begin {
     try {
         $ErrorActionPreference = 'Stop'
 
-        Get-ScriptRuntimeHC -Start
-
         #region Import input file
         $importFileContent = Get-Content $importFile -Raw -EA Stop | ConvertFrom-Json
 
@@ -211,24 +209,13 @@ process {
             #endregion
         }
 
-        $mailParams = @{
-            To        = $MailTo
-            Bcc       = $ScriptAdmin
-            Subject   = "$($adGroups.Count) groups"
-            LogFolder = $logParams.LogFolder
-            Header    = $ScriptName
-            Save      = $LogFile + ' - Mail.html'
+        if ($errorList) {
+            $errorList.foreach(
+                { Write-Warning $_ }
+            )
         }
 
-        #region Format HTML
-        $mailParams.Attachments = $excelParams.Path
-
-        $mailParams.Message = "A total of <b>$(@($adGroups).count) groups</b> have been found. <p><i>* Check the attachment for details </i></p>
-            $($OUs | ConvertTo-OuNameHC -OU | Sort-Object | ConvertTo-HtmlListHC -Header 'Organizational units:')"
-        #endregion
-
-        Get-ScriptRuntimeHC -Stop
-        # Send-MailHC @mailParams
+        Write-Verbose 'Finished'
     }
     catch {
         Write-Warning $_
