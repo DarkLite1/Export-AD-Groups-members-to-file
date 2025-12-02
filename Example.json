@@ -1,5 +1,6 @@
 {
-  "MailTo": ["bob@contoso.com"],
+  "ScriptName": "AD Group members",
+  "LogFolder": "C:\\log",
   "AD": {
     "OU": [
       "OU=BEL,OU=EU,DC=contoso,DC=com",

@@ -37,10 +37,6 @@ begin {
         #region Import input file
         $importFileContent = Get-Content $importFile -Raw -EA Stop | ConvertFrom-Json
 
-        if (-not ($MailTo = $importFileContent.MailTo)) {
-            throw "Input file '$importFileContent': No 'MailTo' addresses found."
-        }
-
         if (-not ($OUs = $importFileContent.AD.OU)) {
             throw "Input file '$importFileContent': No 'AD.OU' found."
         }
